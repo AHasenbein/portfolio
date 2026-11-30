@@ -30,7 +30,7 @@ import ParticleBackground from './ParticleBackground';
 // --- IMPORT THE PROJECTS DATA ---
 import PROJECTS_DATA from './projectsData';
 
-import waymoGif from './assets/waymo.gif';
+import waymoPhoto from './assets/waymo-photo.jpg';
 import research1 from './assets/researchPhotos/research1.png';
 import research2 from './assets/researchPhotos/research2.png';
 import research3 from './assets/researchPhotos/research3.png';
@@ -82,18 +82,14 @@ const primaryButtonClass = "inline-flex items-center justify-center gap-2 rounde
 const secondaryButtonClass = "inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50";
 
 // --- COMPONENT: INCOMING ROLE BANNER (Waymo) ---
-// GIF made from Waymo's official press b-roll (waymo.com/media-resources), captioned "Source: Waymo" as they request.
 
 const WaymoBanner = () => (
   <section aria-label="Incoming role" className="w-full bg-[#0B1B2B] text-white">
     <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
       <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-8 md:gap-12">
-        <figure>
-          <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/10 bg-white/5">
-            <img src={waymoGif} alt="Waymo's all-electric Ojai driving autonomously through Los Angeles" className="h-full w-full object-cover" />
-          </div>
-          <figcaption className="mt-2 text-xs text-white/50">Source: Waymo</figcaption>
-        </figure>
+        <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/10 bg-white/5">
+          <img src={waymoPhoto} alt="Alex giving a thumbs up next to a Waymo vehicle" className="h-full w-full object-cover" />
+        </div>
 
         <div>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
