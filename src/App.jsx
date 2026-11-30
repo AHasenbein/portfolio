@@ -30,6 +30,7 @@ import ParticleBackground from './ParticleBackground';
 // --- IMPORT THE PROJECTS DATA ---
 import PROJECTS_DATA from './projectsData';
 
+import waymoGif from './assets/waymo.gif';
 import research1 from './assets/researchPhotos/research1.png';
 import research2 from './assets/researchPhotos/research2.png';
 import research3 from './assets/researchPhotos/research3.png';
@@ -79,6 +80,40 @@ const Tag = ({ children }) => (
 const cardClass = "rounded-2xl border border-gray-200 bg-white shadow-sm";
 const primaryButtonClass = "inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-700";
 const secondaryButtonClass = "inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50";
+
+// --- COMPONENT: INCOMING ROLE BANNER (Waymo) ---
+// GIF made from Waymo's official press b-roll (waymo.com/media-resources), captioned "Source: Waymo" as they request.
+
+const WaymoBanner = () => (
+  <section aria-label="Incoming role" className="w-full bg-[#0B1B2B] text-white">
+    <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
+      <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-8 md:gap-12">
+        <figure>
+          <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/10 bg-white/5">
+            <img src={waymoGif} alt="Waymo's all-electric Ojai driving autonomously through Los Angeles" className="h-full w-full object-cover" />
+          </div>
+          <figcaption className="mt-2 text-xs text-white/50">Source: Waymo</figcaption>
+        </figure>
+
+        <div>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+            Incoming Software Engineering Intern at{' '}
+            <span className="text-[#00D3C6]">Waymo</span>
+          </h2>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-widest text-[#5B9BFF]">
+            Summer 2027
+          </p>
+          <p className="mt-3 text-lg text-white/75 leading-relaxed">
+            I'm thrilled to be joining Waymo's Commercialization team this summer.
+          </p>
+          <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-white/60">
+            <MapPin size={14} /> Mountain View, California
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 // --- COMPONENT: STICKY NAVBAR ---
 const StickyNavbar = () => {
@@ -603,6 +638,9 @@ const App = () => {
 
       {/* MAIN CONTENT AREA */}
       <main className="relative z-20 bg-gray-50">
+
+        {/* INCOMING ROLE BANNER */}
+        <WaymoBanner />
 
         {/* ABOUT SECTION */}
         <section id="about" className="scroll-mt-16 py-24">
