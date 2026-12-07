@@ -26,7 +26,7 @@ export const PROFILE = {
   email: 'hasenbeinalex@gmail.com',
   website: 'https://alexhasenbein.com',
   location: 'Austin, TX',
-  linkedin: 'https://www.linkedin.com/in/alex-hasenbein-287b53325/',
+  linkedin: 'https://www.linkedin.com/in/alexhasenbein/',
   github: 'https://github.com/AHasenbein',
   // Résumé link is off until a current PDF is confirmed: src/assets/HasenbeinResume.pdf
   resume: null,
