@@ -60,7 +60,7 @@ export function TextLink({ href, children, className = '' }) {
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className={`group inline-flex items-center gap-1.5 text-fg transition-colors hover:text-white ${className}`}
+      className={`group inline-flex items-center gap-1.5 text-fg transition-colors hover:text-bright ${className}`}
     >
       <span className="border-b border-line-strong pb-0.5 transition-colors group-hover:border-fg">{children}</span>
       <Arrow className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

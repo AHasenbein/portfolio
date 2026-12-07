@@ -27,10 +27,10 @@ export default function Hero() {
         <a
           href="#up-next"
           style={{ animationDelay: '230ms' }}
-          className="hero-in mt-6 inline-flex items-center rounded-full border border-line bg-white/[0.03] px-4 py-1.5 text-[13px] text-muted backdrop-blur transition-colors hover:border-line-strong hover:text-fg"
+          className="hero-in mt-6 inline-flex items-center rounded-full border border-line bg-bright/[0.03] px-4 py-1.5 text-[13px] text-muted backdrop-blur transition-colors hover:border-line-strong hover:text-fg"
         >
           <span>
-            Incoming {INCOMING.role} at <span className="font-medium text-[#3cc8ff] [text-shadow:0_0_12px_rgb(60_200_255/0.55)]">{INCOMING.company}</span>
+            Incoming {INCOMING.role} at <span className="font-medium text-neon [text-shadow:var(--neon-glow)]">{INCOMING.company}</span>
             <span className="hidden sm:inline"> · {INCOMING.when}</span>
           </span>
         </a>
