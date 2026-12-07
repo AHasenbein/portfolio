@@ -1,1 +1,180 @@
+@import "@fontsource-variable/wix-madefor-display";
+@import "@fontsource-variable/wix-madefor-text";
+@import "@fontsource/departure-mono";
 @import "tailwindcss";
+
+/*
+  Design tokens.
+  Neutrals carry the whole page. The spectrum is used in a few places only:
+  the particle light, one stat, award dots, focus rings, and hover edges.
+*/
+@theme {
+  --font-display: "Wix Madefor Display Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Wix Madefor Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #0a0a0b;
+  --color-surface: #121214;
+  --color-raised: #1a1a1d;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-fg: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-faint: #86868b;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --spectrum: linear-gradient(
+    90deg,
+    #ff2d87 0%,
+    #ff8a00 18%,
+    #ffe600 34%,
+    #2dff8a 52%,
+    #00e1ff 68%,
+    #5b6bff 84%,
+    #c04dff 100%
+  );
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ff2d87;
+  color: #0a0a0b;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #00e1ff;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom classes sit in the components layer so Tailwind utilities (text-fg, etc.) can override them. */
+@layer components {
+  /* Small technical labels. Departure Mono is drawn on an 11px grid. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .spectrum-text {
+    background: var(--spectrum);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .spectrum-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, #ff2d87, #ffe600, #2dff8a, #00e1ff, #c04dff, #ff2d87);
+    box-shadow: 0 0 10px rgb(0 225 255 / 0.6);
+  }
+
+  /* A 1px spectral edge that fades in on hover. Apply to a relatively positioned element. */
+  .spectrum-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--spectrum);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .spectrum-edge:hover::after,
+  .spectrum-edge:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* Hero entrance, staggered with inline animation-delay. */
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  .hero-in {
+    animation: hero-in 1100ms var(--ease-out-expo) both;
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Scroll reveal. The Reveal component adds .is-visible; reduced motion shows content immediately. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 900ms var(--ease-out-expo),
+      transform 900ms var(--ease-out-expo);
+  }
+  .reveal.is-visible,
+  .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-in {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
