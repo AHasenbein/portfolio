@@ -26,9 +26,8 @@ function AwardLabel({ project }) {
   );
 }
 
-// The card is an <article> with a real heading. One button inside it stretches over the
-// whole card (after:absolute after:inset-0), so the card is clickable without nesting
-// the heading inside a button.
+// The card is an <article> with a real heading, a "Project details" button that opens the
+// sheet, and the project's own links (demo, code, live site) right beside it.
 // A `wide` tile spans the row on desktop: text on the left, the screenshot on the right.
 function FeaturedTile({ project, onOpen, delay }) {
   const cover = project.cover ?? project.images[0];
@@ -46,19 +45,31 @@ function FeaturedTile({ project, onOpen, delay }) {
             {project.title}
           </h3>
           <p className="mt-3 max-w-md text-[17px] leading-relaxed text-muted">{project.summary}</p>
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            aria-label={`Learn more about ${project.title}`}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-[28px] text-[15px] text-fg after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[28px] focus-visible:after:outline-2 focus-visible:after:outline-[#00e1ff]"
-          >
-            Learn more <Arrow className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </button>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px]">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex items-center rounded-full bg-fg px-4 py-1.5 font-medium text-ink transition-opacity hover:opacity-85"
+            >
+              Project details
+            </button>
+            {project.links?.map((l) => (
+              <TextLink key={l.href} href={l.href}>
+                {l.label}
+              </TextLink>
+            ))}
+          </div>
         </div>
 
-        <div className={`mt-auto px-7 md:px-9 ${wide ? 'md:pl-0 md:pt-9' : ''}`}>
+        <div className={`mt-auto px-7 pb-7 md:px-9 md:pb-9 ${wide ? 'md:mt-0 md:self-center md:pl-0 md:pt-9' : ''}`}>
           {cover ? (
-            <div className="overflow-hidden rounded-t-2xl border border-b-0 border-line bg-black">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => onOpen(project)}
+              className="block w-full cursor-pointer overflow-hidden rounded-2xl border border-line bg-black"
+            >
               <img
                 src={cover}
                 alt=""
@@ -66,9 +77,9 @@ function FeaturedTile({ project, onOpen, delay }) {
                 decoding="async"
                 className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.025]"
               />
-            </div>
+            </button>
           ) : (
-            <StatPanel stat={project.stat} />
+            <StatPanel stat={project.stat} wide={wide} />
           )}
         </div>
       </article>
@@ -77,9 +88,13 @@ function FeaturedTile({ project, onOpen, delay }) {
 }
 
 // For projects without a screenshot: one number, set large.
-function StatPanel({ stat }) {
+function StatPanel({ stat, wide }) {
   return (
-    <div className="relative flex aspect-[16/10] flex-col items-start justify-end overflow-hidden rounded-t-2xl border border-b-0 border-line bg-ink p-7">
+    <div
+      className={`relative flex aspect-[16/10] flex-col items-start justify-end overflow-hidden rounded-2xl border border-line bg-ink p-7 ${
+        wide ? 'md:h-full' : ''
+      }`}
+    >
       <div
         aria-hidden="true"
         className="absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-25 blur-3xl transition-opacity duration-700 group-hover:opacity-45"
@@ -180,7 +195,7 @@ export default function Work() {
   const close = useCallback(() => setActive(null), []);
 
   return (
-    <section id="work" className="scroll-mt-12 px-6 py-28 md:py-40">
+    <section id="work" className="scroll-mt-12 border-t border-line px-6 py-28 md:py-40">
       <div className="mx-auto max-w-6xl">
         <SectionIntro label="Work" title="Selected work.">
           Hackathon wins, team builds, and things I made because I wanted them to exist.

@@ -2,18 +2,18 @@
 // Long-form text is kept word for word from the previous site, even where the
 // page now shows only a short summary and puts the rest behind a click.
 
-import bowieImg from './assets/bowieForum.png';
-import particlesImg from './assets/particles.png';
-import dcKickoff from './assets/dc-kickoff.png';
-import dcQa from './assets/dc-qa.png';
-import dcGame from './assets/dc-game.png';
-import chGraph from './assets/ch-graph.png';
-import chHome from './assets/ch-home.png';
-import chPlan from './assets/ch-plan.png';
-import chInternships from './assets/ch-internships.png';
-import shSwipe from './assets/sh-swipe.png';
-import shDashboard from './assets/sh-dashboard.png';
-import shSwipe2 from './assets/sh-swipe2.png';
+import bowieImg from './assets/bowieForum.jpg';
+import particlesImg from './assets/particles.jpg';
+import dcKickoff from './assets/dc-kickoff.jpg';
+import dcQa from './assets/dc-qa.jpg';
+import dcGame from './assets/dc-game.jpg';
+import chGraph from './assets/ch-graph.jpg';
+import chHome from './assets/ch-home.jpg';
+import chPlan from './assets/ch-plan.jpg';
+import chInternships from './assets/ch-internships.jpg';
+import shSwipe from './assets/sh-swipe.jpg';
+import shDashboard from './assets/sh-dashboard.jpg';
+import shSwipe2 from './assets/sh-swipe2.jpg';
 import lepusDashboard from './assets/lepus-dashboard.webp';
 import lepusDashboardCover from './assets/lepus-dashboard-cover.webp';
 import lepusHero from './assets/lepus-hero.webp';
@@ -44,7 +44,7 @@ export const PROFILE = {
   location: 'Austin, TX',
   linkedin: 'https://www.linkedin.com/in/alexhasenbein/',
   github: 'https://github.com/AHasenbein',
-  // Résumé link is off until a current PDF is confirmed: src/assets/HasenbeinResume.pdf
+  // Résumé link is off until a current PDF is added (import it and set it here).
   resume: null,
 };
 
@@ -73,18 +73,14 @@ export const EDUCATION = {
   ],
 };
 
+// Kept to what the projects and experience on this page actually use.
 export const SKILLS = [
-  { category: 'Languages', items: 'Java, C++, C#, JavaScript, TypeScript, Python, SQL, Go, VB.NET, HTML, CSS' },
+  { category: 'Languages', items: 'Python, TypeScript, JavaScript, C#, Java, C++, SQL' },
   {
     category: 'Frameworks',
-    items:
-      'React, Next.js, Express.js, Spring, ASP.NET, FastAPI, Flask, PyTorch, LightGBM, Optuna, pandas, scikit-learn, Plotly, NumPy, Three.js, Discord.js',
+    items: 'React, Next.js, Node.js, Express, ASP.NET, PyTorch, LightGBM, pandas, scikit-learn, Three.js',
   },
-  { category: 'Tools & Tech', items: 'Git, Docker, MongoDB, SQL Server, Node.js, OpenRouter, CI/CD Pipelines, AWS, Azure' },
-  {
-    category: 'Focus Areas',
-    items: 'Full-Stack Development, Machine Learning & AI, Data Science, Backend Engineering, Multi-Agent Systems',
-  },
+  { category: 'Tools', items: 'Git, Docker, MongoDB, SQL Server, AWS' },
 ];
 
 export const EXPERIENCE = [
@@ -191,7 +187,7 @@ export const WORK = [
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Levee' },
     ],
     description: [
-      'Stress-tests a rental property deal against its worst plausible year. A deal that looks fine on an average year can flip to failing once a flood year hits, with vacancy, the insurance deductible, uninsured repairs, and higher premiums applied.',
+      'Stress-tests a rental property deal against its worst plausible year. A deal that looks fine on an average year can flip to failing once a flood year hits, with vacancy, the insurance deductible, and uninsured repairs applied.',
       'A deterministic engine computes every number (NOI, DSCR, out-of-pocket cost) plus a seeded 10,000-path Monte Carlo simulation, using flood zones from FEMA and Census lookups. AWS Bedrock writes an investment memo, and every figure in it is checked against the engine output. A Deal Finder agent screens listings and pays per analysis through an HTTP 402 flow under a spending cap, alongside Stripe credits and plans. Built with React, TypeScript, Hono, and Netlify Functions.',
     ],
   },
@@ -258,6 +254,7 @@ export const WORK = [
       'A research pipeline that ingests sargassum and pyrolysis literature (500+ papers processed) through the Semantic Scholar and Crossref APIs, HTML scraping, and GROBID PDF parsing. An LLM (Gemini, with OpenRouter fallback on rate limits) extracts metrics into strict JSON with a verbatim source snippet and a confidence score for each one. A human validation UI lets me approve, edit, or reject results, and a staged search pipeline streams live progress over server-sent events. Prices are normalized to USD per metric ton and aggregated into weighted averages. Built for Nori, the Hult Prize venture where I am co-founder and CTO.',
     ],
   },
+  // Hidden on the old site too. Kept so nothing is lost.
   {
     id: 'locked-buds',
     hidden: true,

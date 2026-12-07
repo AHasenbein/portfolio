@@ -1,5 +1,5 @@
 import Particles from './Particles';
-import { INCOMING, PROFILE, EDUCATION } from '../content';
+import { PROFILE, EDUCATION } from '../content';
 import { Arrow } from './ui';
 
 export default function Hero() {
@@ -9,7 +9,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 pt-12 text-center">
         <h1
-          className="hero-in font-display text-[clamp(3.75rem,13vw,10.5rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-fg"
+          className="hero-in font-display text-[clamp(3.25rem,11vw,8.75rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-fg"
           style={{ animationDelay: '60ms' }}
         >
           Alex
@@ -24,22 +24,11 @@ export default function Hero() {
           {PROFILE.tagline}
         </p>
 
-        <a
-          href="#up-next"
-          style={{ animationDelay: '230ms' }}
-          className="hero-in mt-6 inline-flex items-center rounded-full border border-line bg-bright/[0.03] px-4 py-1.5 text-[13px] text-muted backdrop-blur transition-colors hover:border-line-strong hover:text-fg"
-        >
-          <span>
-            Incoming {INCOMING.role} at <span className="font-medium text-neon [text-shadow:var(--neon-glow)]">{INCOMING.company}</span>
-            <span className="hidden sm:inline"> · {INCOMING.when}</span>
-          </span>
-        </a>
-
-        <p className="hero-in label mt-6" style={{ animationDelay: '270ms' }}>
-          CS + Math · Penn State {EDUCATION.graduation.split(' ')[1]} · {PROFILE.location}
+        <p className="hero-in label mt-7" style={{ animationDelay: '270ms' }}>
+          CS · Math minor · Penn State {EDUCATION.graduation.split(' ')[1]} · {PROFILE.location}
         </p>
 
-        <div className="hero-in mt-12 flex items-center justify-center gap-6" style={{ animationDelay: '300ms' }}>
+        <div className="hero-in mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-4" style={{ animationDelay: '300ms' }}>
           <a
             href="#work"
             className="rounded-full bg-fg px-6 py-3 text-[15px] font-medium text-ink transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
