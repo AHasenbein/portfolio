@@ -13,7 +13,7 @@ function AwardLabel({ project }) {
   const isPlacement = /place/i.test(lead);
   return (
     <p className="label">
-      <span className={isPlacement ? 'spectrum-text' : ''}>{lead}</span>
+      <span className={isPlacement ? 'text-[#3cc8ff]' : ''}>{lead}</span>
       {rest.length > 0 && <span className={isPlacement ? 'text-fg' : ''}> · {rest.join(' · ')}</span>}
     </p>
   );
