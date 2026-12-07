@@ -2,19 +2,21 @@
 // Long-form text is kept word for word from the previous site, even where the
 // page now shows only a short summary and puts the rest behind a click.
 
-import bowieImg from './assets/bowieForum.png';
-import particlesImg from './assets/particles.png';
-import dcKickoff from './assets/dc-kickoff.png';
-import dcQa from './assets/dc-qa.png';
-import dcGame from './assets/dc-game.png';
-import chGraph from './assets/ch-graph.png';
-import chHome from './assets/ch-home.png';
-import chPlan from './assets/ch-plan.png';
-import chInternships from './assets/ch-internships.png';
-import shSwipe from './assets/sh-swipe.png';
-import shDashboard from './assets/sh-dashboard.png';
-import shSwipe2 from './assets/sh-swipe2.png';
+import bowieImg from './assets/bowieForum.jpg';
+import particlesImg from './assets/particles.jpg';
+import dcKickoff from './assets/dc-kickoff.jpg';
+import dcQa from './assets/dc-qa.jpg';
+import dcGame from './assets/dc-game.jpg';
+import chGraph from './assets/ch-graph.jpg';
+import chHome from './assets/ch-home.jpg';
+import chPlan from './assets/ch-plan.jpg';
+import chInternships from './assets/ch-internships.jpg';
+import shSwipe from './assets/sh-swipe.jpg';
+import shDashboard from './assets/sh-dashboard.jpg';
+import shSwipe2 from './assets/sh-swipe2.jpg';
 import waymoPhoto from './assets/waymo-photo.jpg';
+import lepusImg from './assets/lepus-overview.jpg';
+import leveeImg from './assets/levee.jpg';
 
 // In development, link to the research site's local dev server instead of the live one.
 export const RESEARCH_URL = import.meta.env.DEV ? 'http://localhost:5174' : 'https://research.alexhasenbein.com';
@@ -31,7 +33,7 @@ export const PROFILE = {
   location: 'Austin, TX',
   linkedin: 'https://www.linkedin.com/in/alexhasenbein/',
   github: 'https://github.com/AHasenbein',
-  // Résumé link is off until a current PDF is confirmed: src/assets/HasenbeinResume.pdf
+  // Résumé link is off until a current PDF is added (import it and set it here).
   resume: null,
 };
 
@@ -60,18 +62,14 @@ export const EDUCATION = {
   ],
 };
 
+// Kept to what the projects and experience on this page actually use.
 export const SKILLS = [
-  { category: 'Languages', items: 'Java, C++, C#, JavaScript, TypeScript, Python, SQL, Go, VB.NET, HTML, CSS' },
+  { category: 'Languages', items: 'Python, TypeScript, JavaScript, C#, Java, C++, SQL' },
   {
     category: 'Frameworks',
-    items:
-      'React, Next.js, Express.js, Spring, ASP.NET, FastAPI, Flask, PyTorch, LightGBM, Optuna, pandas, scikit-learn, Plotly, NumPy, Three.js, Discord.js',
+    items: 'React, Next.js, Node.js, Express, ASP.NET, PyTorch, LightGBM, pandas, scikit-learn, Three.js',
   },
-  { category: 'Tools & Tech', items: 'Git, Docker, MongoDB, SQL Server, Node.js, OpenRouter, CI/CD Pipelines, AWS, Azure' },
-  {
-    category: 'Focus Areas',
-    items: 'Full-Stack Development, Machine Learning & AI, Data Science, Backend Engineering, Multi-Agent Systems',
-  },
+  { category: 'Tools', items: 'Git, Docker, MongoDB, SQL Server, AWS' },
 ];
 
 export const EXPERIENCE = [
@@ -113,7 +111,24 @@ export const EXPERIENCE = [
 
 // Projects and hackathons, merged. `featured` tiles render large.
 // `award` is the small label on the tile. `hidden` keeps old entries without showing them.
+// `wide` stretches a featured tile across both columns.
 export const WORK = [
+  {
+    id: 'lepus',
+    title: 'Lepus Analytics',
+    summary: 'Rental-property underwriting for Austin investors, built on a valuation model I wrote from scratch.',
+    award: 'Founder · Early access',
+    featured: true,
+    wide: true,
+    tech: 'JavaScript, Node.js, Express, MongoDB, React, Vite, Tailwind CSS',
+    images: [lepusImg],
+    links: [{ label: 'Live site', href: 'https://lepusanalytics.com/' }],
+    description: [
+      'Lepus Analytics is a rental-property underwriting tool for landlords and small investors in the Austin metro, in early access at lepusanalytics.com. Enter a home and it estimates the value, pulls model-adjusted comparable sales, sets a rent baseline from HUD fair-market rents, and runs the cash-flow math: cap rate, DSCR, cash-on-cash return, and 10-year IRR. A Deal Finder screens every modeled home against your own assumptions.',
+      'I implemented histogram gradient-boosted regression trees from scratch in JavaScript, with no ML libraries: quantile binning, L2 regularization, row and column subsampling, and a seeded generator so training is reproducible. Trained on 14,824 Austin-metro home sales across 48 ZIP codes, it reaches a 9.5% median absolute percentage error versus 12.1% for a ZIP + size regression baseline, in 5-fold cross-validation on historical sales re-indexed to 2026 Q2. Its 80% value ranges are calibrated: 79.8% of held-out sales fall inside them.',
+      'The underwriting engine is deterministic and unit-tested; Claude only writes an optional deal memo from the finished numbers. The API runs on Node.js, Express, and MongoDB, with rate limiting, signed tokens, and a CORS allowlist.',
+    ],
+  },
   {
     id: 'devcord',
     title: 'DevCord',
@@ -146,14 +161,13 @@ export const WORK = [
     badge: 'Built in 4 hours',
     featured: true,
     tech: 'React, TypeScript, Hono, Netlify Functions, AWS Bedrock, Stripe',
-    images: [],
-    stat: { value: '10,000', label: 'Monte Carlo paths per deal' },
+    images: [leveeImg],
     links: [
       { label: 'Watch demo', href: 'https://youtu.be/KqTA5zFdFT0' },
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Levee' },
     ],
     description: [
-      'Stress-tests a rental property deal against its worst plausible year. A deal that looks fine on an average year can flip to failing once a flood year hits, with vacancy, the insurance deductible, uninsured repairs, and higher premiums applied.',
+      'Stress-tests a rental property deal against its worst plausible year. A deal that looks fine on an average year can flip to failing once a flood year hits, with vacancy, the insurance deductible, and uninsured repairs applied.',
       'A deterministic engine computes every number (NOI, DSCR, out-of-pocket cost) plus a seeded 10,000-path Monte Carlo simulation, using flood zones from FEMA and Census lookups. AWS Bedrock writes an investment memo, and every figure in it is checked against the engine output. A Deal Finder agent screens listings and pays per analysis through an HTTP 402 flow under a spending cap, alongside Stripe credits and plans. Built with React, TypeScript, Hono, and Netlify Functions.',
     ],
   },
@@ -221,17 +235,6 @@ export const WORK = [
     ],
   },
   // Hidden on the old site too. Kept so nothing is lost.
-  {
-    id: 'lepus',
-    hidden: true,
-    title: 'Lepus Analytics',
-    tech: 'Python, Data Visualization, Risk Management',
-    images: [], // screenshot: src/assets/lepus.png
-    links: [{ label: 'Live site', href: 'https://lepusanalytics.com/' }],
-    description: [
-      'Lepus Analytics, Founder I founded Lepus Analytics to specialize in solving highly complex problems in data science, logistics, and research. I use proprietary algorithms and cutting-edge computation to tackle these challenges. My company excels at implementing solutions and optimization via a hybrid-classical stack, specifically addressing challenging computational bottlenecks and complex risk modeling.',
-    ],
-  },
   {
     id: 'locked-buds',
     hidden: true,

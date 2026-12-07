@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 export function Reveal({ as = 'div', delay = 0, className = '', children, ...rest }) {
   const Tag = as;
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  // Without IntersectionObserver, show the content rather than leave it invisible.
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

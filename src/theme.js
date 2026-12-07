@@ -15,7 +15,9 @@ export function setTheme(theme) {
 
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BG[theme]);
 
-  const domain = location.hostname.endsWith('alexhasenbein.com') ? '; domain=.alexhasenbein.com' : '';
+  const host = location.hostname;
+  const shared = host === 'alexhasenbein.com' || host.endsWith('.alexhasenbein.com');
+  const domain = shared ? '; domain=.alexhasenbein.com' : '';
   const secure = location.protocol === 'https:' ? '; Secure' : '';
   document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax${domain}${secure}`;
   try {
