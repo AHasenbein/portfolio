@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+/* Site accent color (terracotta): change these values to re-theme the whole site. */
+@theme {
+  --color-accent-50:  #fcf2ee;
+  --color-accent-100: #f8e0d6;
+  --color-accent-200: #f0beab;
+  --color-accent-300: #e5967a;
+  --color-accent-400: #d8714f;
+  --color-accent-500: #cc5d38;
+  --color-accent-600: #b84a28;
+  --color-accent-700: #983c21;
+  --color-accent-800: #7b321d;
+  --color-accent-900: #652b1a;
+
+  /* Warm neutrals instead of Tailwind's cool grays (page background is plain white) */
+  --color-gray-50:  #ffffff;
+  --color-gray-100: #f6f2ed;
+  --color-gray-200: #e4d9cc;
+  --color-gray-300: #cdbfb0;
+  --color-gray-400: #a39486;
+  --color-gray-500: #7c6f64;
+  --color-gray-600: #62564d;
+  --color-gray-700: #493f38;
+  --color-gray-900: #28231f;
+
+  /* Fraunces for headings, IBM Plex Sans for everything else */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+}

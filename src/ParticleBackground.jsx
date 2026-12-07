@@ -9,8 +9,8 @@ const ParticleBackground = () => {
         let animationFrameId;
 
         // Set canvas size
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight; 
+        canvas.width = canvas.clientWidth || window.innerWidth;
+        canvas.height = canvas.clientHeight || window.innerHeight; 
 
         let particles = [];
         
@@ -29,7 +29,7 @@ const ParticleBackground = () => {
                 this.size = Math.random() * 2 + 1;
                 this.speedX = (Math.random() * 0.5 - 0.25);
                 this.speedY = (Math.random() * 0.5 - 0.25);
-                this.color = 'rgba(108, 117, 125, 0.5)';
+                this.color = 'rgba(122, 104, 92, 0.5)';
             }
             update() {
                 // Bounce off edges
@@ -78,7 +78,7 @@ const ParticleBackground = () => {
 
                     if (distance < (canvas.width / 7) * (canvas.height / 7)) {
                         opacityValue = 1 - (distance / 20000);
-                        ctx.strokeStyle = `rgba(108, 117, 125, ${opacityValue * 0.3})`;
+                        ctx.strokeStyle = `rgba(122, 104, 92, ${opacityValue * 0.3})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(particles[a].x, particles[a].y);
@@ -101,9 +101,13 @@ const ParticleBackground = () => {
         }
 
         // --- Event Listeners ---
+        // Match the canvas to the hero's real size (it grows when the photo and fonts load)
         const handleResize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            const width = canvas.clientWidth || window.innerWidth;
+            const height = canvas.clientHeight || window.innerHeight;
+            if (width === canvas.width && height === canvas.height) return;
+            canvas.width = width;
+            canvas.height = height;
             mouse.radius = 100;
             initParticles();
         };
@@ -120,7 +124,8 @@ const ParticleBackground = () => {
             mouse.y = undefined;
         };
 
-        window.addEventListener('resize', handleResize);
+        const resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(canvas.parentElement || canvas);
         canvas.addEventListener('mousemove', handleMouseMove);
         canvas.addEventListener('mouseout', handleMouseOut);
 
@@ -130,7 +135,7 @@ const ParticleBackground = () => {
 
         // --- Cleanup ---
         return () => {
-            window.removeEventListener('resize', handleResize);
+            resizeObserver.disconnect();
             canvas.removeEventListener('mousemove', handleMouseMove);
             canvas.removeEventListener('mouseout', handleMouseOut);
             cancelAnimationFrame(animationFrameId);

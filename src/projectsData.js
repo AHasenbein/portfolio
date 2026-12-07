@@ -21,12 +21,25 @@ const PROJECTS_DATA = [
   {
     id: 9,
     title: "DevCord",
+    context: "1st Place, AI Agents & LLMs · Behrend Hackathon · built solo in 10 hours",
     tech: "TypeScript, Discord.js, OpenRouter, Whisper",
     image: dcKickoff,
     images: [dcKickoff, dcQa, dcGame],
     link: "https://github.com/AHasenbein/Devcord-Multi-Agent",
     linkLabel: "View on GitHub",
-    description: "1st Place, AI Agents & LLMs, Behrend Hackathon. A multi-agent AI orchestration platform: I architected specialized agents (Manager, Dev, QA, Command) with scoped roles and task handoff in strict TypeScript using Discord.js and OpenRouter, with modular model routing to swap LLMs per agent without modifying orchestration logic. It implements autonomous project kickoff, thread-based task decomposition, and persistent run/state tracking with pause/resume/cancel controls, plus voice-first Q&A via local Whisper STT/TTS in Discord voice channels."
+    description: "A multi-agent AI orchestration platform: I architected specialized agents (Manager, Dev, QA, Command) with scoped roles and task handoff in strict TypeScript using Discord.js and OpenRouter, with modular model routing to swap LLMs per agent without modifying orchestration logic. It implements autonomous project kickoff, thread-based task decomposition, and persistent run/state tracking with pause/resume/cancel controls, plus voice-first Q&A via local Whisper STT/TTS in Discord voice channels."
+  },
+  {
+    id: 2,
+    title: "Course Horse",
+    context: "HackPSU Spring 2026 · team of 4",
+    summary: "An AI academic-planning platform for Penn State students, built by a team of 4 at HackPSU Spring 2026. I built the prerequisite graph.",
+    tech: "Next.js, React, TypeScript, React Flow, Gemini API, MongoDB",
+    image: chGraph,
+    images: [chGraph, chHome, chPlan, chInternships],
+    link: "https://github.com/coursehorsehackspu/USB_C_HackPSU/tree/finals",
+    linkLabel: "View on GitHub",
+    description: "An AI academic-planning platform for Penn State students, built by a team of 4 at HackPSU Spring 2026. I built the prerequisite graph: a recursive builder that handles OR conditions, corequisites, cycle detection, and depth limiting, rendered as an interactive React Flow visualization with Dagre auto-layout and course nodes colored by completed, available, or locked. I also integrated the Gemini-powered \"Horsey\" AI counselor into graph building, so it can construct graph views from chat through structured actions."
   },
   // Lepus Analytics is temporarily hidden until the site is live again.
   // {
@@ -38,18 +51,10 @@ const PROJECTS_DATA = [
   //   description: "Lepus Analytics, Founder I founded Lepus Analytics to specialize in solving highly complex problems in data science, logistics, and research. I use proprietary algorithms and cutting-edge computation to tackle these challenges. My company excels at implementing solutions and optimization via a hybrid-classical stack, specifically addressing challenging computational bottlenecks and complex risk modeling."
   // },
   {
-    id: 2,
-    title: "Course Horse",
-    tech: "Next.js, React, TypeScript, React Flow, Gemini API, MongoDB",
-    image: chGraph,
-    images: [chGraph, chHome, chPlan, chInternships],
-    link: "https://github.com/coursehorsehackspu/USB_C_HackPSU/tree/finals",
-    linkLabel: "View on GitHub",
-    description: "An AI academic-planning platform for Penn State students, built by a team of 4 at HackPSU Spring 2026. I built the prerequisite graph: a recursive builder that handles OR conditions, corequisites, cycle detection, and depth limiting, rendered as an interactive React Flow visualization with Dagre auto-layout and course nodes colored by completed, available, or locked. I also integrated the Gemini-powered \"Horsey\" AI counselor into graph building, so it can construct graph views from chat through structured actions."
-  },
-  {
     id: 3,
     title: "SwipeHire",
+    context: "NexHacks 2026 at Carnegie Mellon University · team of 4",
+    summary: "An AI recruiting platform built by a team of 4 at NexHacks 2026 at Carnegie Mellon University.",
     tech: "Next.js, React, TypeScript, Tailwind CSS, Zustand, Framer Motion",
     image: shSwipe,
     images: [shSwipe, shDashboard, shSwipe2],
@@ -60,6 +65,8 @@ const PROJECTS_DATA = [
   {
     id: 4,
     title: "TrueSearch",
+    context: "Built for Nori, the Hult Prize venture where I am co-founder and CTO",
+    summary: "A research pipeline that ingests sargassum and pyrolysis literature (500+ papers processed). Built for Nori, the Hult Prize venture where I am co-founder and CTO.",
     tech: "TypeScript, React, MongoDB, LLM Extraction, Docker",
     image: null,
     link: "https://github.com/AHasenbein/TrueSearch",
@@ -69,6 +76,7 @@ const PROJECTS_DATA = [
   {
     id: 5,
     title: "Particles Interlinked",
+    summary: "A real-time particle simulation system using Three.js with WebGL rendering.",
     tech: "Next.js, React, Three.js, Node.js",
     image: particlesImg,
     link: "https://particlesv1.netlify.app/",
@@ -77,6 +85,8 @@ const PROJECTS_DATA = [
   {
     id: 6,
     title: "BowieForum",
+    context: "Full-stack student forum · 150+ active users",
+    summary: "A full-stack student forum serving 150+ active users. Compound MongoDB indexes cut average response time from roughly 120 ms to 30 ms.",
     tech: "React, MongoDB, Node.js",
     // 2. Use the imported variable, not a string
     image: bowieImg,
