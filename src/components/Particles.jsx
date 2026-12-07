@@ -5,6 +5,9 @@ const LIGHT_R = 220
 const TAU = Math.PI * 2
 const WHITE = '#fff'
 const SPECTRUM = Array.from({ length: 360 }, (_, hue) => `hsl(${hue}, 100%, 65%)`)
+// Light mode: dark particles and a deeper spectrum so both read on a pale page.
+const INK = '#1d1d1f'
+const SPECTRUM_LIGHT = Array.from({ length: 360 }, (_, hue) => `hsl(${hue}, 100%, 45%)`)
 
 export default function Particles({ className = '' }) {
   const canvasRef = useRef(null)
@@ -31,6 +34,8 @@ export default function Particles({ className = '' }) {
     let resizeTimer
     let onScreen = false
     let needsDraw = true
+    let base = WHITE
+    let spectrum = SPECTRUM
 
     function draw(now, step, isStatic) {
       if (isStatic) {
@@ -80,7 +85,7 @@ export default function Particles({ className = '' }) {
 
           // Both endpoints must be lit to keep spectral lines inside the light.
           const light = a.light > 0 && b.light > 0 ? (a.light + b.light) / 2 : 0
-          ctx.strokeStyle = light > 0 ? SPECTRUM[Math.round((a.hue + b.hue) / 2) % 360] : WHITE
+          ctx.strokeStyle = light > 0 ? spectrum[Math.round((a.hue + b.hue) / 2) % 360] : base
           ctx.globalAlpha = (1 - Math.sqrt(distanceSquared) / LINK) * (0.10 + 0.45 * light)
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
@@ -91,7 +96,7 @@ export default function Particles({ className = '' }) {
 
       for (const particle of particles) {
         const { x, y, radius, light, hue } = particle
-        ctx.fillStyle = light > 0 ? SPECTRUM[Math.round(hue) % 360] : WHITE
+        ctx.fillStyle = light > 0 ? spectrum[Math.round(hue) % 360] : base
         if (light > 0) {
           ctx.globalAlpha = 0.13 * light
           ctx.beginPath()
@@ -187,13 +192,28 @@ export default function Particles({ className = '' }) {
       syncDrawing()
     }
 
+    function readTheme() {
+      const light = document.documentElement.dataset.theme === 'light'
+      base = light ? INK : WHITE
+      spectrum = light ? SPECTRUM_LIGHT : SPECTRUM
+    }
+
+    function changeTheme() {
+      readTheme()
+      changeMotion()
+    }
+
     const resizeObserver = new ResizeObserver(scheduleResize)
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
       syncDrawing()
     })
 
+    const themeObserver = new MutationObserver(changeTheme)
+
+    readTheme()
     resize()
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     resizeObserver.observe(parent)
     intersectionObserver.observe(canvas)
     window.addEventListener('resize', scheduleResize)
@@ -208,6 +228,7 @@ export default function Particles({ className = '' }) {
       window.clearTimeout(resizeTimer)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      themeObserver.disconnect()
       window.removeEventListener('resize', scheduleResize)
       window.removeEventListener('pointermove', movePointer)
       window.removeEventListener('pointerout', leaveWindow)

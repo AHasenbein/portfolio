@@ -8,7 +8,7 @@ export default function UpNext() {
       <Reveal className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_24rem] md:gap-16">
         <div>
           <p className="label">Up next · {INCOMING.when}</p>
-          <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-[#3cc8ff]">
+          <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-neon">
             {INCOMING.company}
           </h2>
           <p className="mt-4 text-lg text-muted md:text-xl">

@@ -6,6 +6,16 @@
     <title>Alex Hasenbein</title>
     <meta name="description" content="Alex Hasenbein builds full-stack products, machine learning systems, and multi-agent tools. CS + Math at Penn State. Incoming Software Engineering Intern at Waymo." />
     <meta name="theme-color" content="#0a0a0b" />
+    <script>
+      // Apply a saved light-mode choice before first paint. Dark is the default.
+      try {
+        var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+        if ((m ? m[1] : localStorage.getItem('theme')) === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f5f5f7';
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:title" content="Alex Hasenbein" />
     <meta property="og:description" content="Full-stack products, machine learning systems, and multi-agent tools." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

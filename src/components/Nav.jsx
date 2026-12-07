@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { PROFILE } from '../content';
+import { PROFILE, RESEARCH_URL } from '../content';
 
 const LINKS = [
   { href: '#work', label: 'Work' },
-  { href: 'https://research.alexhasenbein.com', label: 'Research' },
+  { href: RESEARCH_URL, label: 'Research' },
   { href: '#experience', label: 'Experience' },
   { href: '#about', label: 'About' },
 ];

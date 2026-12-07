@@ -6,11 +6,13 @@ import UpNext from './components/UpNext';
 import Experience from './components/Experience';
 import About from './components/About';
 import Contact from './components/Contact';
+import LightBulb from './components/LightBulb';
 
 export default function App() {
   return (
     <>
       <Nav />
+      <LightBulb />
       <main>
         <Hero />
         <Work />
