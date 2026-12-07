@@ -14,6 +14,19 @@ import chInternships from './assets/ch-internships.png';
 import shSwipe from './assets/sh-swipe.png';
 import shDashboard from './assets/sh-dashboard.png';
 import shSwipe2 from './assets/sh-swipe2.png';
+import lepusDashboard from './assets/lepus-dashboard.webp';
+import lepusDashboardCover from './assets/lepus-dashboard-cover.webp';
+import lepusHero from './assets/lepus-hero.webp';
+import lepusAnalyzer from './assets/lepus-analyzer.webp';
+import lepusDealFinder from './assets/lepus-dealfinder.webp';
+import lepusLab from './assets/lepus-lab.webp';
+import lepusAccuracy from './assets/lepus-accuracy.webp';
+import leveeTitle from './assets/levee-title.webp';
+import leveeTitleCover from './assets/levee-title-cover.webp';
+import leveeFlood from './assets/levee-flood.webp';
+import leveeAverage from './assets/levee-average.webp';
+import leveeMemo from './assets/levee-memo.webp';
+import leveeClaims from './assets/levee-claims.webp';
 import waymoPhoto from './assets/waymo-photo.jpg';
 
 // In development, link to the research site's local dev server instead of the live one.
@@ -113,7 +126,31 @@ export const EXPERIENCE = [
 
 // Projects and hackathons, merged. `featured` tiles render large.
 // `award` is the small label on the tile. `hidden` keeps old entries without showing them.
+// `wide` makes a featured tile span the full row. `cover` overrides the tile image (default: the first of `images`).
 export const WORK = [
+  {
+    id: 'lepus',
+    title: 'Lepus Analytics',
+    summary: 'Underwrites any Austin rental in thirty seconds: value, rent, cash flow and a max offer, with the error range shown.',
+    award: 'Founder · Live product',
+    badge: 'Serving a real estate investment client in Austin',
+    featured: true,
+    wide: true,
+    tech: 'JavaScript, React, Node.js, Express, MongoDB, Gradient-Boosted Trees, OpenRouter',
+    cover: lepusDashboardCover,
+    images: [lepusDashboard, lepusHero, lepusAnalyzer, lepusDealFinder, lepusLab, lepusAccuracy],
+    links: [{ label: 'Live site', href: 'https://lepusanalytics.com' }],
+    description: [
+      'A home valuation and underwriting platform for rental investors in the Austin metro, serving a real estate investment client. Open a home and Lepus returns its estimated value with an 80% range, adjusted comparable sales, a rent baseline, and the whole deal underwritten: cash flow, cap rate, DSCR, cash-on-cash, 10-year IRR, and the highest price that still clears the lender\'s DSCR minimum.',
+      'The valuation model is gradient-boosted trees I wrote from scratch in JavaScript. On 14,824 historical Austin home sales it cuts median valuation error about 22% against a ZIP + size regression baseline (9.5% vs 12.1%), and its 80% price ranges contained the actual sale price 79.8% of the time on sales it never saw. Comparable sales are adjusted by the model and found through a spatial grid index for fast nearest-neighbor lookups.',
+      'Deal Finder underwrites every home in the market against your financing and ranks them by cash flow, cap rate, debt-service coverage or discount to value. The underwriting engine (cash flow, cap rate, mortgage amortization) is deterministic and unit-tested, and a parity test keeps the browser copy used by the homepage demo identical to the server\'s. Claude writes a plain-English deal memo on top of the numbers but never changes one.',
+    ],
+    highlights: [
+      'Drag the down payment or mortgage rate and watch all 14,403 modeled homes re-screen on a map, in the browser.',
+      'Describe the deal you want in plain English and Claude sets the Deal Finder filters.',
+      'Lepus Game (beta): a pixel-art landlord game played on real Austin prices, rents and mortgage rates back to the 1980s.',
+    ],
+  },
   {
     id: 'devcord',
     title: 'DevCord',
@@ -146,9 +183,10 @@ export const WORK = [
     badge: 'Built in 4 hours',
     featured: true,
     tech: 'React, TypeScript, Hono, Netlify Functions, AWS Bedrock, Stripe',
-    images: [],
-    stat: { value: '10,000', label: 'Monte Carlo paths per deal' },
+    cover: leveeTitleCover,
+    images: [leveeTitle, leveeFlood, leveeAverage, leveeMemo, leveeClaims],
     links: [
+      { label: 'Live site', href: 'https://levee.rentals/' },
       { label: 'Watch demo', href: 'https://youtu.be/KqTA5zFdFT0' },
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Levee' },
     ],
@@ -218,18 +256,6 @@ export const WORK = [
     links: [{ label: 'GitHub', href: 'https://github.com/AHasenbein/TrueSearch' }],
     description: [
       'A research pipeline that ingests sargassum and pyrolysis literature (500+ papers processed) through the Semantic Scholar and Crossref APIs, HTML scraping, and GROBID PDF parsing. An LLM (Gemini, with OpenRouter fallback on rate limits) extracts metrics into strict JSON with a verbatim source snippet and a confidence score for each one. A human validation UI lets me approve, edit, or reject results, and a staged search pipeline streams live progress over server-sent events. Prices are normalized to USD per metric ton and aggregated into weighted averages. Built for Nori, the Hult Prize venture where I am co-founder and CTO.',
-    ],
-  },
-  // Hidden on the old site too. Kept so nothing is lost.
-  {
-    id: 'lepus',
-    hidden: true,
-    title: 'Lepus Analytics',
-    tech: 'Python, Data Visualization, Risk Management',
-    images: [], // screenshot: src/assets/lepus.png
-    links: [{ label: 'Live site', href: 'https://lepusanalytics.com/' }],
-    description: [
-      'Lepus Analytics, Founder I founded Lepus Analytics to specialize in solving highly complex problems in data science, logistics, and research. I use proprietary algorithms and cutting-edge computation to tackle these challenges. My company excels at implementing solutions and optimization via a hybrid-classical stack, specifically addressing challenging computational bottlenecks and complex risk modeling.',
     ],
   },
   {
