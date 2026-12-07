@@ -14,9 +14,20 @@ import chInternships from './assets/ch-internships.jpg';
 import shSwipe from './assets/sh-swipe.jpg';
 import shDashboard from './assets/sh-dashboard.jpg';
 import shSwipe2 from './assets/sh-swipe2.jpg';
+import lepusDashboard from './assets/lepus-dashboard.webp';
+import lepusDashboardCover from './assets/lepus-dashboard-cover.webp';
+import lepusHero from './assets/lepus-hero.webp';
+import lepusAnalyzer from './assets/lepus-analyzer.webp';
+import lepusDealFinder from './assets/lepus-dealfinder.webp';
+import lepusLab from './assets/lepus-lab.webp';
+import lepusAccuracy from './assets/lepus-accuracy.webp';
+import leveeTitle from './assets/levee-title.webp';
+import leveeTitleCover from './assets/levee-title-cover.webp';
+import leveeFlood from './assets/levee-flood.webp';
+import leveeAverage from './assets/levee-average.webp';
+import leveeMemo from './assets/levee-memo.webp';
+import leveeClaims from './assets/levee-claims.webp';
 import waymoPhoto from './assets/waymo-photo.jpg';
-import lepusImg from './assets/lepus-overview.jpg';
-import leveeImg from './assets/levee.jpg';
 
 // In development, link to the research site's local dev server instead of the live one.
 export const RESEARCH_URL = import.meta.env.DEV ? 'http://localhost:5174' : 'https://research.alexhasenbein.com';
@@ -111,22 +122,29 @@ export const EXPERIENCE = [
 
 // Projects and hackathons, merged. `featured` tiles render large.
 // `award` is the small label on the tile. `hidden` keeps old entries without showing them.
-// `wide` stretches a featured tile across both columns.
+// `wide` makes a featured tile span the full row. `cover` overrides the tile image (default: the first of `images`).
 export const WORK = [
   {
     id: 'lepus',
     title: 'Lepus Analytics',
-    summary: 'Rental-property underwriting for Austin investors, built on a valuation model I wrote from scratch.',
-    award: 'Founder · Early access',
+    summary: 'Underwrites any Austin rental in thirty seconds: value, rent, cash flow and a max offer, with the error range shown.',
+    award: 'Founder · Live product',
+    badge: 'Serving a real estate investment client in Austin',
     featured: true,
     wide: true,
-    tech: 'JavaScript, Node.js, Express, MongoDB, React, Vite, Tailwind CSS',
-    images: [lepusImg],
-    links: [{ label: 'Live site', href: 'https://lepusanalytics.com/' }],
+    tech: 'JavaScript, React, Node.js, Express, MongoDB, Gradient-Boosted Trees, OpenRouter',
+    cover: lepusDashboardCover,
+    images: [lepusDashboard, lepusHero, lepusAnalyzer, lepusDealFinder, lepusLab, lepusAccuracy],
+    links: [{ label: 'Live site', href: 'https://lepusanalytics.com' }],
     description: [
-      'Lepus Analytics is a rental-property underwriting tool for landlords and small investors in the Austin metro, in early access at lepusanalytics.com. Enter a home and it estimates the value, pulls model-adjusted comparable sales, sets a rent baseline from HUD fair-market rents, and runs the cash-flow math: cap rate, DSCR, cash-on-cash return, and 10-year IRR. A Deal Finder screens every modeled home against your own assumptions.',
-      'I implemented histogram gradient-boosted regression trees from scratch in JavaScript, with no ML libraries: quantile binning, L2 regularization, row and column subsampling, and a seeded generator so training is reproducible. Trained on 14,824 Austin-metro home sales across 48 ZIP codes, it reaches a 9.5% median absolute percentage error versus 12.1% for a ZIP + size regression baseline, in 5-fold cross-validation on historical sales re-indexed to 2026 Q2. Its 80% value ranges are calibrated: 79.8% of held-out sales fall inside them.',
-      'The underwriting engine is deterministic and unit-tested; Claude only writes an optional deal memo from the finished numbers. The API runs on Node.js, Express, and MongoDB, with rate limiting, signed tokens, and a CORS allowlist.',
+      'A home valuation and underwriting platform for rental investors in the Austin metro, serving a real estate investment client. Open a home and Lepus returns its estimated value with an 80% range, adjusted comparable sales, a rent baseline, and the whole deal underwritten: cash flow, cap rate, DSCR, cash-on-cash, 10-year IRR, and the highest price that still clears the lender\'s DSCR minimum.',
+      'The valuation model is gradient-boosted trees I wrote from scratch in JavaScript. On 14,824 historical Austin home sales it cuts median valuation error about 22% against a ZIP + size regression baseline (9.5% vs 12.1%), and its 80% price ranges contained the actual sale price 79.8% of the time on sales it never saw. Comparable sales are adjusted by the model and found through a spatial grid index for fast nearest-neighbor lookups.',
+      'Deal Finder underwrites every home in the market against your financing and ranks them by cash flow, cap rate, debt-service coverage or discount to value. The underwriting engine (cash flow, cap rate, mortgage amortization) is deterministic and unit-tested, and a parity test keeps the browser copy used by the homepage demo identical to the server\'s. Claude writes a plain-English deal memo on top of the numbers but never changes one.',
+    ],
+    highlights: [
+      'Drag the down payment or mortgage rate and watch all 14,403 modeled homes re-screen on a map, in the browser.',
+      'Describe the deal you want in plain English and Claude sets the Deal Finder filters.',
+      'Lepus Game (beta): a pixel-art landlord game played on real Austin prices, rents and mortgage rates back to the 1980s.',
     ],
   },
   {
@@ -161,8 +179,10 @@ export const WORK = [
     badge: 'Built in 4 hours',
     featured: true,
     tech: 'React, TypeScript, Hono, Netlify Functions, AWS Bedrock, Stripe',
-    images: [leveeImg],
+    cover: leveeTitleCover,
+    images: [leveeTitle, leveeFlood, leveeAverage, leveeMemo, leveeClaims],
     links: [
+      { label: 'Live site', href: 'https://levee.rentals/' },
       { label: 'Watch demo', href: 'https://youtu.be/KqTA5zFdFT0' },
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Levee' },
     ],

@@ -6,6 +6,13 @@ const visible = WORK.filter((p) => !p.hidden);
 const featured = visible.filter((p) => p.featured);
 const more = visible.filter((p) => !p.featured);
 
+// Reveal delay: the right-hand column lands a beat after the left. A wide tile fills its row and restarts the pattern.
+const featuredDelay = {};
+featured.reduce((column, p) => {
+  featuredDelay[p.id] = p.wide ? 0 : (column % 2) * 90;
+  return p.wide ? 0 : column + 1;
+}, 0);
+
 // Placements ("1st Place · AI Agents & LLMs") get the placement itself in the spectrum.
 function AwardLabel({ project }) {
   if (!project.award) return null;
@@ -21,17 +28,18 @@ function AwardLabel({ project }) {
 
 // The card is an <article> with a real heading, a "Project details" button that opens the
 // sheet, and the project's own links (demo, code, live site) right beside it.
+// A `wide` tile spans the row on desktop: text on the left, the screenshot on the right.
 function FeaturedTile({ project, onOpen, delay }) {
-  const cover = project.images[0];
+  const cover = project.cover ?? project.images[0];
   const wide = project.wide;
   return (
     <Reveal delay={delay} className={`h-full ${wide ? 'md:col-span-2' : ''}`}>
       <article
         className={`spectrum-edge group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface transition-colors duration-500 hover:bg-raised ${
-          wide ? 'md:flex-row md:items-stretch' : ''
+          wide ? 'md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : ''
         }`}
       >
-        <div className={`p-7 md:p-9 ${wide ? 'md:flex md:w-1/2 md:flex-col md:justify-center' : ''}`}>
+        <div className={`p-7 md:p-9 ${wide ? 'md:self-center md:py-12' : ''}`}>
           <AwardLabel project={project} />
           <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-fg md:text-[2.5rem] md:leading-[1.05]">
             {project.title}
@@ -53,7 +61,7 @@ function FeaturedTile({ project, onOpen, delay }) {
           </div>
         </div>
 
-        <div className={`mt-auto px-7 pb-7 md:px-9 md:pb-9 ${wide ? 'md:mt-0 md:w-1/2 md:pt-9 md:pl-0' : ''}`}>
+        <div className={`mt-auto px-7 pb-7 md:px-9 md:pb-9 ${wide ? 'md:mt-0 md:self-center md:pl-0 md:pt-9' : ''}`}>
           {cover ? (
             <button
               type="button"
@@ -194,8 +202,8 @@ export default function Work() {
         </SectionIntro>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {featured.map((p, i) => (
-            <FeaturedTile key={p.id} project={p} onOpen={setActive} delay={(i % 2) * 90} />
+          {featured.map((p) => (
+            <FeaturedTile key={p.id} project={p} onOpen={setActive} delay={featuredDelay[p.id]} />
           ))}
         </div>
 
