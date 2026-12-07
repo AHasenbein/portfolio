@@ -21,6 +21,12 @@ import lepusAnalyzer from './assets/lepus-analyzer.webp';
 import lepusDealFinder from './assets/lepus-dealfinder.webp';
 import lepusLab from './assets/lepus-lab.webp';
 import lepusAccuracy from './assets/lepus-accuracy.webp';
+import leveeTitle from './assets/levee-title.webp';
+import leveeTitleCover from './assets/levee-title-cover.webp';
+import leveeFlood from './assets/levee-flood.webp';
+import leveeAverage from './assets/levee-average.webp';
+import leveeMemo from './assets/levee-memo.webp';
+import leveeClaims from './assets/levee-claims.webp';
 import waymoPhoto from './assets/waymo-photo.jpg';
 
 // In development, link to the research site's local dev server instead of the live one.
@@ -177,9 +183,10 @@ export const WORK = [
     badge: 'Built in 4 hours',
     featured: true,
     tech: 'React, TypeScript, Hono, Netlify Functions, AWS Bedrock, Stripe',
-    images: [],
-    stat: { value: '10,000', label: 'Monte Carlo paths per deal' },
+    cover: leveeTitleCover,
+    images: [leveeTitle, leveeFlood, leveeAverage, leveeMemo, leveeClaims],
     links: [
+      { label: 'Live site', href: 'https://levee.rentals/' },
       { label: 'Watch demo', href: 'https://youtu.be/KqTA5zFdFT0' },
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Levee' },
     ],
