@@ -16,6 +16,9 @@ import shDashboard from './assets/sh-dashboard.png';
 import shSwipe2 from './assets/sh-swipe2.png';
 import waymoPhoto from './assets/waymo-photo.jpg';
 
+// In development, link to the research site's local dev server instead of the live one.
+export const RESEARCH_URL = import.meta.env.DEV ? 'http://localhost:5174' : 'https://research.alexhasenbein.com';
+
 export const PROFILE = {
   name: 'Alex Hasenbein',
   title: 'Full-Stack Developer & Machine Learning Engineer',
@@ -254,8 +257,7 @@ export const WORK = [
 export const RESEARCH = {
   eyebrow: 'Penn State Honors Research',
   title: 'Hyperoptimization of Artificial Intelligence-Based Quadratic Equation Predictors',
-  href: 'https://research.alexhasenbein.com',
-  repo: 'https://github.com/AHasenbein/Quadratic-Equation-Predictor-V2',
+  href: RESEARCH_URL,
   // Numbers from the verification run (results/verify_claims.json, Nov 2026) and a follow-up test on fresh data (Dec 2026).
   headline: {
     value: '91.7%',
