@@ -111,7 +111,7 @@ export const EXPERIENCE = [
     title: 'Undergraduate Researcher, Honors Option',
     location: 'Erie, PA',
     dates: 'Jan 2025 – May 2025',
-    summary: 'A 1,800-network study of hyperparameter search for small neural networks.',
+    summary: 'A 1,800-network study of hyperparameter search for small neural networks. Figures are from a full re-run in November 2026.',
     points: [
       'Cut median validation error 91.7% (p = 0.002, 10/10 paired seeds) with Bayesian (Optuna) search versus random search in a 1,800-network PyTorch study on synthetic quadratic-root prediction.',
       'Built the framework comparing Bayesian, random, and multi-objective Pareto search, with a root-type-balanced data pipeline, an evaluation suite (MAE, RMSE, R², parameter count, inference latency), and a PyQt6 dashboard.',
@@ -285,7 +285,7 @@ export const RESEARCH = {
   headline: {
     value: '91.7%',
     label: 'lower median validation error with Bayesian search than random search, across 1,800 trained networks.',
-    caveat: 'Its best networks scored the same as random search’s on fresh test data. The win is efficiency: far fewer wasted trials.',
+    caveat: 'Figures from a November 2026 re-run. On fresh test data its best networks showed no detectable difference from random search’s (p = 0.63). The win is efficiency: far fewer wasted trials.',
   },
   stats: [
     { value: '1,800', label: 'networks trained (10 seeds × 2 methods × 90 trials)' },
