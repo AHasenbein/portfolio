@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { PROFILE, RESEARCH_URL } from '../content';
+import { PROFILE } from '../content';
 import { getTheme, setTheme } from '../theme';
 
 // `mobile` links stay visible on small screens; the rest appear from the sm breakpoint.
 const LINKS = [
   { href: '#experience', label: 'Experience', mobile: true },
   { href: '#work', label: 'Work', mobile: true },
-  { href: RESEARCH_URL, label: 'Research' },
+  { href: '#research', label: 'Research' },
   { href: '#about', label: 'About' },
 ];
 
