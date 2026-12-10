@@ -284,7 +284,7 @@ export const RESEARCH = {
   // Numbers from the verification run (results/verify_claims.json, Nov 2026) and a follow-up test on fresh data (Dec 2026).
   headline: 'Bayesian search was more efficient, not more accurate.',
   summary:
-    'Across 1,800 trained networks, its typical trial had 91.7% lower median validation error than random search’s, on all 10 paired seeds (p = 0.002). But when the best networks were retrained and tested on fresh data, there was no detectable difference between the methods (p = 0.63).',
+    'Across 1,800 trained networks, its typical trial had 91.7% lower median validation error than random search’s, on all 10 paired seeds (p = 0.002). After retraining and testing on fresh data, the best networks showed no detectable differences between methods (p = 0.63).',
   note: 'Figures from a November 2026 re-run of the spring 2025 study.',
   stats: [
     { value: '91.7%', label: 'lower median error per trial, Bayesian vs random' },
