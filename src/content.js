@@ -113,7 +113,7 @@ export const EXPERIENCE = [
     dates: 'Jan 2025 – May 2025',
     summary: 'A 1,800-network study of hyperparameter search for small neural networks. Figures are from a full re-run in November 2026.',
     points: [
-      'Cut median validation error 91.7% (p = 0.002, 10/10 paired seeds) with Bayesian (Optuna) search versus random search in a 1,800-network PyTorch study on synthetic quadratic-root prediction.',
+      'Ran a 1,800-network PyTorch study of Bayesian (Optuna) vs random hyperparameter search on synthetic quadratic-root prediction: Bayesian search\'s typical trial had 91.7% lower median validation error (p = 0.002, 10/10 paired seeds), but its best networks showed no detectable advantage on fresh test data (p = 0.63).',
       'Built the framework comparing Bayesian, random, and multi-objective Pareto search, with a root-type-balanced data pipeline, an evaluation suite (MAE, RMSE, R², parameter count, inference latency), and a PyQt6 dashboard.',
       'Raised R² from 0.48 to 0.95 on a fixed architecture by restricting |a| to at least 0.5, since quadratic roots scale as 1/a; tuned models reached 0.98+ at 60 epochs.',
     ],
@@ -279,17 +279,16 @@ export const WORK = [
 
 export const RESEARCH = {
   eyebrow: 'Penn State Honors Research',
-  title: 'Hyperoptimization of Artificial Intelligence-Based Quadratic Equation Predictors',
+  title: 'Hyperparameter Optimization of Artificial Intelligence-Based Quadratic Equation Predictors',
   href: RESEARCH_URL,
   // Numbers from the verification run (results/verify_claims.json, Nov 2026) and a follow-up test on fresh data (Dec 2026).
-  headline: {
-    value: '91.7%',
-    label: 'lower median validation error with Bayesian search than random search, across 1,800 trained networks.',
-    caveat: 'Figures from a November 2026 re-run. On fresh test data its best networks showed no detectable difference from random search’s (p = 0.63). The win is efficiency: far fewer wasted trials.',
-  },
+  headline: 'Bayesian search was more efficient, not more accurate.',
+  summary:
+    'Across 1,800 trained networks, its typical trial had 91.7% lower median validation error than random search’s, on all 10 paired seeds (p = 0.002). But when the best networks were retrained and tested on fresh data, there was no detectable difference between the methods (p = 0.63).',
+  note: 'Figures from a November 2026 re-run of the spring 2025 study.',
   stats: [
-    { value: '1,800', label: 'networks trained (10 seeds × 2 methods × 90 trials)' },
-    { value: 'p = 0.002', label: 'Bayesian search won on all 10 paired seeds' },
+    { value: '91.7%', label: 'lower median error per trial, Bayesian vs random' },
+    { value: 'p = 0.63', label: 'best networks on fresh test data: no detectable difference' },
     { value: '0.48 → 0.95', label: 'R² from one data fix: |a| ≥ 0.5' },
   ],
 };
