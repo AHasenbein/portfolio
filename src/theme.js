@@ -1,5 +1,5 @@
-// Dark is the default and carries no attribute; light mode sets data-theme="light" on <html>.
-// index.html applies the saved choice before first paint. The cookie is scoped to
+// Dark carries no attribute; light mode sets data-theme="light" on <html>. index.html applies
+// the saved choice before first paint, or the computer's light/dark setting if there is none. The cookie is scoped to
 // .alexhasenbein.com so the portfolio and the research site share one setting.
 
 const BG = { dark: '#0a0a0b', light: '#f5f5f7' };
