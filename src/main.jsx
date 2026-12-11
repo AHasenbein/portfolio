@@ -8,3 +8,6 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// The in-page text editor exists only in development; the production build leaves it out.
+if (import.meta.env.DEV) import('./editor/textEditor.js').then((m) => m.mount())
