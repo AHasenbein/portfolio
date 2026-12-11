@@ -54,7 +54,7 @@ export const INCOMING = {
   team: 'Commercialization',
   when: 'Summer 2027',
   location: 'Mountain View, California',
-  note: "Im excited to be joining Waymo's commercialization team.",
+  note: "I'm excited to be joining Waymo's commercialization team.",
   photo: waymoPhoto,
   photoAlt: 'Alex giving a thumbs up next to a Waymo vehicle',
 };
