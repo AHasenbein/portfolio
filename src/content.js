@@ -35,9 +35,9 @@ export const RESEARCH_URL = import.meta.env.DEV ? 'http://localhost:5174' : 'htt
 export const PROFILE = {
   name: 'Alex Hasenbein',
   title: 'Full-Stack Developer & Machine Learning Engineer',
-  tagline: 'I build full-stack products, machine learning systems, and multi-agent tools.',
+  tagline: 'I build full-stack products, machine learning systems, and agentic AI systems.',
   about:
-    'I am a Computer Science major with a Mathematics minor at The Pennsylvania State University, and I completed the Behrend Honors Program. I build full-stack applications, ML pipelines, and multi-agent systems, from production analytics dashboards to research-grade evaluation frameworks. My goal is to create something that truly makes peoples lives better.',
+    'I am a Computer Science major with a Mathematics minor at The Pennsylvania State University. I completed the Behrend Honors Program where I did a research project. I build full-stack applications, ML pipelines, and multi-agent systems, from production analytics dashboards to research-grade evaluation frameworks. My goal is to create something that truly makes peoples lives better.',
   motto: 'Try. Fail. Innovate.',
   email: 'hasenbeinalex@gmail.com',
   website: 'https://alexhasenbein.com',
@@ -54,7 +54,7 @@ export const INCOMING = {
   team: 'Commercialization',
   when: 'Summer 2027',
   location: 'Mountain View, California',
-  note: "I'm thrilled to be joining Waymo's Commercialization team this summer.",
+  note: "Im excited to be joining Waymo's commercialization team.",
   photo: waymoPhoto,
   photoAlt: 'Alex giving a thumbs up next to a Waymo vehicle',
 };

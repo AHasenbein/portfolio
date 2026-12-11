@@ -198,7 +198,7 @@ export default function Work() {
     <section id="work" className="scroll-mt-12 border-t border-line px-6 py-28 md:py-40">
       <div className="mx-auto max-w-6xl">
         <SectionIntro label="Work" title="Selected work.">
-          Hackathon wins, team builds, and things I made because I wanted them to exist.
+          Hackathon wins, live products, and pre AI coding work.
         </SectionIntro>
 
         <div className="grid gap-5 md:grid-cols-2">
