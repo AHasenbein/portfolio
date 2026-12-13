@@ -16,8 +16,12 @@ export default function About() {
       <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
         <div>
           <SectionIntro label="About" title="Try. Fail. Innovate." className="!mb-8" />
-          <Reveal>
-            <p className="text-xl leading-relaxed text-muted md:text-[1.4rem] md:leading-[1.55]">{PROFILE.about}</p>
+          <Reveal className="space-y-6">
+            {PROFILE.about.map((para) => (
+              <p key={para.slice(0, 32)} className="text-xl leading-relaxed text-muted md:text-[1.4rem] md:leading-[1.55]">
+                {para}
+              </p>
+            ))}
           </Reveal>
         </div>
 
@@ -31,11 +35,19 @@ export default function About() {
           <Row label="Graduating">
             {EDUCATION.graduation} <span className="text-muted">· GPA {EDUCATION.gpa}</span>
           </Row>
+          <Row label="Research interests">{PROFILE.researchInterests}</Row>
           <Row label="Coursework">{EDUCATION.coursework}</Row>
           <Row label="Honors">
             {EDUCATION.honors.map((h) => (
               <span key={h} className="block">
                 {h}
+              </span>
+            ))}
+          </Row>
+          <Row label="Leadership">
+            {EDUCATION.leadership.map((l) => (
+              <span key={l} className="block">
+                {l}
               </span>
             ))}
           </Row>

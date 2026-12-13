@@ -28,28 +28,35 @@ import leveeAverage from './assets/levee-average.webp';
 import leveeMemo from './assets/levee-memo.webp';
 import leveeClaims from './assets/levee-claims.webp';
 import waymoPhoto from './assets/waymo-photo.jpg';
+import miamiTixHome from './assets/miamitix-home.jpg';
 
 // In development, link to the research site's local dev server instead of the live one.
 export const RESEARCH_URL = import.meta.env.DEV ? 'http://localhost:5174' : 'https://research.alexhasenbein.com';
 
 export const PROFILE = {
   name: 'Alex Hasenbein',
-  title: 'Full-Stack Developer & Machine Learning Engineer',
-  tagline: 'I build full-stack products, machine learning systems, and agentic AI systems.',
-  about:
-    'I am a Computer Science major with a Mathematics minor at The Pennsylvania State University. I completed the Behrend Honors Program where I did a research project. I build full-stack applications, ML pipelines, and multi-agent systems, from production analytics dashboards to research-grade evaluation frameworks. My goal is to create something that truly makes peoples lives better.',
+  title: 'Software Engineer & Machine Learning Researcher',
+  tagline: 'I build software systems and explore how machine learning models learn, generalize, and fail.',
+  // Shown under the tagline in the hero.
+  education: 'Computer Science · Mathematics minor · Penn State University Park · Class of 2028',
+  about: [
+    "I'm a Computer Science major with a Mathematics minor at Penn State University Park, and I completed the Behrend Honors Program. I've shipped production dashboards and a forecasting model at Flex. Next summer im joining Waymo as a software engineering intern. On my own I build full-stack apps, machine learning systems, and multi-agent tools.",
+    "On the research side I'm drawn to how neural networks are optimized, why they generalize (or don't), how LLMs should be evaluated. Long term I want to do a PhD, help push AI forward, and build things that truly make people's lives better.",
+  ],
+  researchInterests: 'Neural network optimization, generalization, LLM evaluation, fundamental machine learning',
   motto: 'Try. Fail. Innovate.',
   email: 'hasenbeinalex@gmail.com',
   website: 'https://alexhasenbein.com',
   location: 'Austin, TX',
   linkedin: 'https://www.linkedin.com/in/alexhasenbein/',
   github: 'https://github.com/AHasenbein',
+  research: RESEARCH_URL,
   // Résumé link is off until a current PDF is added (import it and set it here).
   resume: null,
 };
 
 export const INCOMING = {
-  role: 'Software Engineering Intern',
+  role: 'Incoming Software Engineering Intern',
   company: 'Waymo',
   team: 'Commercialization',
   when: 'Summer 2027',
@@ -66,10 +73,16 @@ export const EDUCATION = {
   degree: 'B.S. Computer Science · Minor in Mathematics',
   graduation: 'May 2028',
   coursework:
-    'Data Structures & Algorithms, Discrete Mathematics, Linear Algebra, Object-Oriented Programming',
+    'Data Structures & Algorithms, Discrete Mathematics, Linear Algebra, Calculus & Vector Analysis, Object-Oriented Programming. In progress: Probability & Stochastic Processes, Differential Equations',
   honors: [
-    'Commonwealth Engineering Scholar · Behrend Honors Program',
+    'Behrend Honors Program (completed)',
+    'Commonwealth Engineering Scholar',
     'Nittany AI Leadership Academy · Nittany AI ELP',
+  ],
+  leadership: [
+    'ELP Chair · Nittany AI Student Society',
+    'Vice President · Pickleball Club, Penn State Behrend',
+    'Treasurer · Entrepreneurship Club, Penn State Behrend',
   ],
 };
 
@@ -86,7 +99,7 @@ export const SKILLS = [
 export const EXPERIENCE = [
   {
     company: 'Waymo',
-    title: 'Software Engineering Intern, Commercialization',
+    title: 'Incoming Software Engineering Intern, Commercialization',
     location: 'Mountain View, CA',
     dates: 'Summer 2027',
     incoming: true,
@@ -108,14 +121,15 @@ export const EXPERIENCE = [
   },
   {
     company: 'Penn State',
-    title: 'Undergraduate Researcher, Honors Option',
+    title: 'Undergraduate Researcher, Honors Option · continued independently in 2026',
     location: 'Erie, PA',
     dates: 'Jan 2025 – May 2025',
-    summary: 'A 1,800-network study of hyperparameter search for small neural networks. Figures are from a full re-run in November 2026.',
+    summary: 'Supervised honors research on hyperparameter search for small neural networks, extended independently in 2026.',
     points: [
-      'Ran a 1,800-network PyTorch study of Bayesian (Optuna) vs random hyperparameter search on synthetic quadratic-root prediction: Bayesian search\'s typical trial had 91.7% lower median validation error (p = 0.002, 10/10 paired seeds), but its best networks showed no detectable advantage on fresh test data (p = 0.63).',
+      'Designed and ran a 1,800-network PyTorch study comparing Bayesian (Optuna TPE) and random hyperparameter search for small networks that predict quadratic roots, supervised by Dr. Ziyun Huang.',
       'Built the framework comparing Bayesian, random, and multi-objective Pareto search, with a root-type-balanced data pipeline, an evaluation suite (MAE, RMSE, R², parameter count, inference latency), and a PyQt6 dashboard.',
-      'Raised R² from 0.48 to 0.95 on a fixed architecture by restricting |a| to at least 0.5, since quadratic roots scale as 1/a; tuned models reached 0.98+ at 60 epochs.',
+      'Traced poor accuracy back to the data. Quadratic roots scale as 1/a, so near-zero a values dominated the loss, and restricting |a| to at least 0.5 took a fixed network from R² 0.48 to 0.95 (measured in the 2026 re-run).',
+      'Continued the study independently in November and December 2026: fixed data and seeding bugs, re-ran all 1,800 networks, and tested the retrained best models on fresh data. The results are in Research below.',
     ],
   },
 ];
@@ -150,7 +164,7 @@ export const WORK = [
   {
     id: 'devcord',
     title: 'DevCord',
-    summary: 'Four AI agents that plan, build, and review code together inside Discord, with voice Q&A.',
+    summary: 'Three AI agents that plan, build, and review code together inside Discord, with voice Q&A.',
     award: '1st Place · AI Agents & LLMs',
     event: 'Behrend Hackathon',
     badge: 'Built solo in 10 hours',
@@ -162,7 +176,7 @@ export const WORK = [
       { label: 'GitHub', href: 'https://github.com/AHasenbein/Devcord-Multi-Agent' },
     ],
     description: [
-      '1st Place, AI Agents & LLMs, Behrend Hackathon. A multi-agent AI orchestration platform: I architected specialized agents (Manager, Dev, QA, Command) with scoped roles and task handoff in strict TypeScript using Discord.js and OpenRouter, with modular model routing to swap LLMs per agent without modifying orchestration logic. It implements autonomous project kickoff, thread-based task decomposition, and persistent run/state tracking with pause/resume/cancel controls, plus voice-first Q&A via local Whisper STT/TTS in Discord voice channels.',
+      '1st Place, AI Agents & LLMs, Behrend Hackathon. A multi-agent AI orchestration platform: I architected specialized agents (Manager, Dev, QA), each its own bot with a scoped role, plus a manifest-designated command handler, and task handoff in strict TypeScript using Discord.js and OpenRouter, with modular model routing to swap LLMs per agent without modifying orchestration logic. It implements autonomous project kickoff, thread-based task decomposition, and persistent run/state tracking with pause/resume/cancel controls, plus voice-first Q&A via local Whisper STT/TTS in Discord voice channels.',
     ],
     highlights: [
       'Join a Discord call and ask a bot questions about your live project context.',
@@ -189,6 +203,28 @@ export const WORK = [
     description: [
       'Stress-tests a rental property deal against its worst plausible year. A deal that looks fine on an average year can flip to failing once a flood year hits, with vacancy, the insurance deductible, and uninsured repairs applied.',
       'A deterministic engine computes every number (NOI, DSCR, out-of-pocket cost) plus a seeded 10,000-path Monte Carlo simulation, using flood zones from FEMA and Census lookups. AWS Bedrock writes an investment memo, and every figure in it is checked against the engine output. A Deal Finder agent screens listings and pays per analysis through an HTTP 402 flow under a spending cap, alongside Stripe credits and plans. Built with React, TypeScript, Hono, and Netlify Functions.',
+    ],
+  },
+  {
+    id: 'miamitix',
+    // Off for now. Delete this line to bring the tile back (the screenshot is still in assets).
+    hidden: true,
+    title: 'MiamiTix',
+    summary: 'A zero-fee ticket marketplace for Miami music events, built and run solo.',
+    award: 'Live product',
+    badge: 'Built solo',
+    featured: true,
+    wide: true,
+    tech: 'TypeScript, Next.js, React, Express, MongoDB, JWT, Google OAuth, Zod, Docker, Fly.io, Netlify, Cloudinary',
+    images: [miamiTixHome],
+    links: [
+      { label: 'Live site', href: 'https://tixmiami.com' },
+      { label: 'GitHub', href: 'https://github.com/AHasenbein/MiamiTix' },
+    ],
+    description: [
+      'A ticket marketplace for Miami music events, live at tixmiami.com. Fans browse events and request tickets from verified sellers with zero fees, and sellers list tickets with market floor pricing and seat types.',
+      'I built it solo as a TypeScript monorepo: a Next.js frontend on Netlify and an Express API running in Docker on Fly.io. The API is split into eight domain modules (auth, events, listings, transactions, sellers, admin, proof and social), most of them layered into domain, application, infrastructure and presentation code. Auth covers JWT sessions, Google OAuth, email verification, bcrypt password hashing, Zod request validation, and rate limiting on login and email attempts.',
+      'Sellers apply on the site and admins approve them, with decision emails and a dry-run migration script that moved the old email allowlist into the database. Smoke tests cover auth, listings, events and accounts.',
     ],
   },
   {
@@ -243,15 +279,17 @@ export const WORK = [
       'An AI recruiting platform built by a team of 4 at NexHacks 2026 at Carnegie Mellon University. It ranks candidates by matching resumes to job requirements and learns from recruiter feedback in real time. I built the frontend: the Framer Motion swipe interface, candidate cards and detail views, job creation, and the jobs-management dashboard with search and filtering. I also added the MongoDB database with a local-storage fallback, error handling, and Netlify deployment fixes. 32 of the team\'s 74 commits in about 3 days.',
     ],
   },
+  // Shown in the Research section (RESEARCH_TOOL below), so hidden here to avoid listing it twice.
   {
     id: 'truesearch',
+    hidden: true,
     title: 'TrueSearch',
     summary: 'An LLM research pipeline that extracts sourced metrics from 500+ papers.',
     tech: 'TypeScript, React, MongoDB, LLM Extraction, Docker',
     images: [],
     links: [{ label: 'GitHub', href: 'https://github.com/AHasenbein/TrueSearch' }],
     description: [
-      'A research pipeline that ingests sargassum and pyrolysis literature (500+ papers processed) through the Semantic Scholar and Crossref APIs, HTML scraping, and GROBID PDF parsing. An LLM (Gemini, with OpenRouter fallback on rate limits) extracts metrics into strict JSON with a verbatim source snippet and a confidence score for each one. A human validation UI lets me approve, edit, or reject results, and a staged search pipeline streams live progress over server-sent events. Prices are normalized to USD per metric ton and aggregated into weighted averages. Built for Nori, the Hult Prize venture where I am co-founder and CTO.',
+      'A research pipeline that ingests sargassum and pyrolysis literature (500+ papers processed) through the Semantic Scholar and Crossref APIs, HTML scraping, and GROBID PDF parsing. An LLM (Gemini, with OpenRouter fallback on rate limits) extracts metrics into strict JSON with a model-quoted source snippet and a confidence score for each one. A human validation UI lets me approve, edit, or reject results, and a staged search pipeline streams live progress over server-sent events. Prices are normalized to USD per metric ton and aggregated into weighted averages. Built for Nori, the Hult Prize venture where I am co-founder and CTO.',
     ],
   },
   // Hidden on the old site too. Kept so nothing is lost.
@@ -277,18 +315,71 @@ export const WORK = [
   },
 ];
 
-export const RESEARCH = {
-  eyebrow: 'Penn State Honors Research',
-  title: 'Hyperparameter Optimization of Artificial Intelligence-Based Quadratic Equation Predictors',
-  href: RESEARCH_URL,
-  // Numbers from the verification run (results/verify_claims.json, Nov 2026) and a follow-up test on fresh data (Dec 2026).
-  headline: 'Bayesian search was more efficient, not more accurate.',
+// The Research section. Study figures come from the November 2026 re-run (results/verify_claims.json)
+// and the December 2026 follow-up (results/followup/followup.json) in Quadratic-Equation-Predictor-V2.
+export const RESEARCH_INTRO =
+  "I built my experiments so the results are clear. Everything here is open source, including results that didn't go as expected.";
+
+export const RESEARCH_STUDY = {
+  eyebrow: 'Penn State Honors Research · 2025, extended 2026',
+  title: 'Neural Network Hyperparameter Optimization',
+  question: 'Does Bayesian search find better small neural networks than random search?',
   summary:
-    'Across 1,800 trained networks, its typical trial had 91.7% lower median validation error than random search’s, on all 10 paired seeds (p = 0.002). After retraining and testing on fresh data, the best networks showed no detectable differences between methods (p = 0.63).',
-  note: 'Figures from a November 2026 re-run of the spring 2025 study.',
+    'Small PyTorch networks learn to predict the roots of a quadratic from its coefficients. The quadratic formula gives us the exact answer for this problem so data is unlimited and every error can be measured. Bayesian search (Optuna TPE) and random search tuned the same networks on the same data across 10 paired seeds.',
+  finding:
+    'Bayesian search wasted far fewer trials, but once the best networks were retrained and tested on fresh data, they were no more accurate than random search’s.',
   stats: [
-    { value: '91.7%', label: 'lower median error per trial, Bayesian vs random' },
-    { value: 'p = 0.63', label: 'best networks on fresh test data: no detectable difference' },
-    { value: '0.48 → 0.95', label: 'R² from one data fix: |a| ≥ 0.5' },
+    { value: '1,800', label: 'networks trained: 10 seeds × 2 methods × 90 trials' },
+    { value: '91.7%', label: 'lower median validation MSE per trial with Bayesian search (p = 0.002, 10 of 10 seeds)' },
+    { value: 'p = 0.63', label: 'retrained best networks on 9,999 new equations: no detectable difference' },
   ],
+  timeline: [
+    {
+      when: 'Spring 2025',
+      what: 'Honors option, supervised by Dr. Ziyun Huang',
+      detail: 'Came up with the question, built the framework and PyQt6 dashboard, and ran the original 1,800-network study.',
+    },
+    {
+      when: 'Summer 2025',
+      what: 'Kept refining it on my own',
+      detail: 'Kept working on the project through the summer, refining the framework and the experiments. That code was lost along with the original.',
+    },
+    {
+      when: 'Nov 2026',
+      what: 'Independent re-run',
+      detail: 'Fixed how repeated roots were generated and seeded both samplers, then re-ran the full study with the statistic and test written into the script before it ran.',
+    },
+    {
+      when: 'Dec 2026',
+      what: 'Independent follow-up',
+      detail: 'Retrained the 20 best configurations from 3 new initializations each and tested them on freshly generated equations. Changing only the starting weights moved error more than the choice of method did.',
+    },
+  ],
+  note: 'All figures are from the 2026 re-run and follow-up. The original 2025 code was lost, and the write-up explains how its numbers differ.',
+  tech: 'Python, PyTorch, Optuna, SciPy, PyQt6',
+  links: [
+    { label: 'Read the study', href: RESEARCH_URL, primary: true },
+    { label: 'GitHub', href: 'https://github.com/AHasenbein/Quadratic-Equation-Predictor-V2' },
+  ],
+};
+
+// Only describes what is built. The questions are framed as next steps: none of them have been run.
+export const RESEARCH_TOOL = {
+  eyebrow: 'Research tool · LLM-based scientific information extraction',
+  title: 'TrueSearch',
+  summary:
+    'Pulls quantitative claims out of scientific papers with an LLM and stores the source sentence next to every number, so each one can be checked by a person.',
+  description: [
+    'Papers come in through the Semantic Scholar and Crossref APIs, HTML scraping, and GROBID PDF parsing. Gemini (with an OpenRouter fallback on rate limits) returns each metric as schema-validated JSON with its value, a confidence score, and a model-quoted source snippet. A review UI lets me approve, edit, or reject every extraction, and those decisions are saved next to the model’s output.',
+    'I built it for Nori Power, the Hult Prize venture where I’m co-founder and CTO, and it has processed 500+ papers on sargassum and pyrolysis.',
+  ],
+  questionsLabel: 'What it’s set up to test next',
+  questions: [
+    'How often does the quoted snippet actually appear word for word in the paper?',
+    'Does the model’s confidence score predict which extractions a reviewer approves?',
+    'How much do different LLMs disagree when they read the same papers?',
+  ],
+  questionsNote: 'The tool already stores the source text, model output and reviewer decisions these would use. None of these experiments have been run yet.',
+  tech: 'TypeScript, React, Node.js, MongoDB, Gemini, GROBID, Docker',
+  links: [{ label: 'GitHub', href: 'https://github.com/AHasenbein/TrueSearch', primary: true }],
 };
