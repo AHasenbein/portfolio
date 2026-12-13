@@ -27,6 +27,7 @@ export default function Contact() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px]">
           <TextLink href={PROFILE.linkedin}>LinkedIn</TextLink>
           <TextLink href={PROFILE.github}>GitHub</TextLink>
+          <TextLink href={PROFILE.research}>Research site</TextLink>
           {PROFILE.resume && <TextLink href={PROFILE.resume}>Résumé</TextLink>}
         </div>
       </Reveal>

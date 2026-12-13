@@ -21,8 +21,8 @@ export default function App() {
         <Hero />
         <UpNext />
         <Experience />
-        <Work />
         <Research />
+        <Work />
         <About />
         <Contact />
       </main>

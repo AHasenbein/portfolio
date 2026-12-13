@@ -4,9 +4,9 @@ import { getTheme, setTheme } from '../theme';
 
 // `mobile` links stay visible on small screens; the rest appear from the sm breakpoint.
 const LINKS = [
-  { href: '#experience', label: 'Experience', mobile: true },
-  { href: '#work', label: 'Work', mobile: true },
-  { href: '#research', label: 'Research' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#research', label: 'Research', mobile: true },
+  { href: '#work', label: 'Projects', mobile: true },
   { href: '#about', label: 'About' },
 ];
 

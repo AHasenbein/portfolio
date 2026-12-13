@@ -1,5 +1,5 @@
 import Particles from './Particles';
-import { PROFILE, EDUCATION } from '../content';
+import { PROFILE } from '../content';
 import { Arrow } from './ui';
 
 export default function Hero() {
@@ -25,18 +25,15 @@ export default function Hero() {
         </p>
 
         <p className="hero-in label mt-7" style={{ animationDelay: '270ms' }}>
-          CS · Math minor · Penn State {EDUCATION.graduation.split(' ')[1]} · {PROFILE.location}
+          {PROFILE.education}
         </p>
 
-        <div className="hero-in mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-4" style={{ animationDelay: '300ms' }}>
-          <a
-            href="#work"
-            className="rounded-full bg-fg px-6 py-3 text-[15px] font-medium text-ink transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-          >
-            See the work
+        <div className="hero-in mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4" style={{ animationDelay: '300ms' }}>
+          <a href="#work" className="group inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-fg">
+            See the work <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
-          <a href="#contact" className="group inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-fg">
-            Get in touch <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <a href="#research" className="group inline-flex items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-fg">
+            Read the research <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>
