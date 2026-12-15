@@ -123,7 +123,7 @@ export default function Research() {
   return (
     <section id="research" className="scroll-mt-12 border-t border-line px-6 py-28 md:py-40">
       <div className="mx-auto max-w-6xl">
-        <SectionIntro label="Research" title="The questions i ask.">
+        <SectionIntro label="Research" title="The questions I ask.">
           {RESEARCH_INTRO}
         </SectionIntro>
         <div className="grid gap-5">
