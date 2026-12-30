@@ -107,6 +107,14 @@ export const EXPERIENCE = [
     points: [],
   },
   {
+    company: 'Department of Statistics, Penn State University',
+    title: 'Undergraduate Research Assistant (Incoming)',
+    location: 'University Park, PA',
+    dates: 'Starting January 2027',
+    summary: 'Research on LLM evaluation and LLM-assisted annotation.',
+    points: [],
+  },
+  {
     company: 'Flex',
     title: 'Software Engineering and Machine Learning Intern',
     location: 'Austin, TX',

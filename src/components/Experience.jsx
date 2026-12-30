@@ -36,6 +36,9 @@ export default function Experience() {
 
                   <div className="pb-9 md:pl-[11rem]">
                     <p className="label mb-5">{job.location}</p>
+                    {job.points.length === 0 && (
+                      <p className="max-w-3xl text-[16px] leading-relaxed text-fg/80">{job.summary}</p>
+                    )}
                     <ul className="max-w-3xl space-y-4">
                       {job.points.map((pt) => (
                         <li key={pt.slice(0, 40)} className="flex gap-4 text-[16px] leading-relaxed text-fg/80">
