@@ -35,3 +35,5 @@ dist-ssr
 *.sw?
 # Local tooling
 .playwright-mcp/
+# Private drafts that must not be published (the repo is public)
+drafts/
